@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VVI Soluções — Ferramentas digitais para profissionais de saúde e fitness</title>
+<title>VVI Soluções — Quiz de Encomendas para seu Negócio</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -28,22 +28,17 @@
   --r: 20px;
   --rs: 14px;
 }
-
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html { scroll-behavior: smooth; }
 body { font-family:'Outfit',sans-serif; background:var(--ink); color:var(--text); overflow-x:hidden; }
-
-/* ── NOISE TEXTURE ── */
 body::before {
   content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-
-/* ── UTILITIES ── */
 .container { max-width:800px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
 section { padding:80px 0; }
 
-/* ── FLOATING WHATSAPP BUTTON ── */
+/* ── WHATSAPP FLOAT ── */
 .wa-float {
   position:fixed; bottom:24px; right:24px; z-index:500;
   width:60px; height:60px; border-radius:50%;
@@ -55,7 +50,6 @@ section { padding:80px 0; }
 }
 .wa-float:hover { transform:scale(1.1); box-shadow:0 8px 32px rgba(37,211,102,0.5); }
 .wa-float svg { width:30px; height:30px; fill:white; }
-
 @keyframes pulse {
   0%, 100% { box-shadow:0 6px 24px rgba(37,211,102,0.4); }
   50% { box-shadow:0 6px 36px rgba(37,211,102,0.6); }
@@ -93,14 +87,12 @@ section { padding:80px 0; }
   align-items:center; justify-content:center; text-align:center;
   padding:100px 24px 60px; position:relative;
 }
-
 .hero-glow {
   position:absolute; width:500px; height:500px; border-radius:50%;
-  filter:blur(120px); pointer-events:none; opacity:0.5;
+  filter:blur(120px); pointer-events:none;
 }
 .hero-glow-1 { background:var(--em); top:-200px; left:-150px; opacity:0.08; }
 .hero-glow-2 { background:var(--purple); bottom:-200px; right:-150px; opacity:0.06; }
-
 .hero-badge {
   display:inline-flex; align-items:center; gap:8px;
   background:var(--ink3); border:1px solid var(--border2);
@@ -112,27 +104,23 @@ section { padding:80px 0; }
 }
 .hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--em); animation:blink 2s ease infinite; }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
 .hero h1 {
   font-family:'Instrument Serif',serif;
-  font-size:clamp(36px,8vw,56px); font-weight:400;
+  font-size:clamp(34px,8vw,54px); font-weight:400;
   line-height:1.1; color:var(--white);
-  margin-bottom:20px; max-width:700px;
+  margin-bottom:20px; max-width:720px;
   animation:fadeUp 0.7s ease 0.1s both;
 }
 .hero h1 em { font-style:italic; color:var(--em); }
-
 .hero > p {
   font-size:17px; color:var(--text2); line-height:1.7;
-  max-width:500px; margin-bottom:40px;
+  max-width:520px; margin-bottom:40px;
   animation:fadeUp 0.7s ease 0.2s both;
 }
-
 .hero-ctas {
   display:flex; gap:14px; flex-wrap:wrap; justify-content:center;
   animation:fadeUp 0.7s ease 0.3s both;
 }
-
 .btn-primary {
   display:inline-flex; align-items:center; gap:8px;
   padding:16px 36px; border-radius:60px; border:none;
@@ -142,7 +130,6 @@ section { padding:80px 0; }
   box-shadow:0 8px 32px rgba(0,212,170,0.3);
 }
 .btn-primary:hover { background:var(--em2); transform:translateY(-2px); box-shadow:0 12px 40px rgba(0,212,170,0.4); }
-
 .btn-secondary {
   display:inline-flex; align-items:center; gap:8px;
   padding:16px 36px; border-radius:60px;
@@ -151,21 +138,11 @@ section { padding:80px 0; }
   cursor:pointer; text-decoration:none; transition:all 0.3s;
 }
 .btn-secondary:hover { border-color:var(--em); color:var(--em); }
-
-.hero-social-proof {
-  margin-top:48px; display:flex; align-items:center; gap:16px;
+.hero-price-hint {
+  margin-top:28px; font-size:14px; color:var(--text3);
   animation:fadeUp 0.7s ease 0.4s both;
 }
-.hero-avatars { display:flex; }
-.hero-avatar {
-  width:36px; height:36px; border-radius:50%;
-  border:2px solid var(--ink); margin-left:-10px;
-  display:flex; align-items:center; justify-content:center;
-  font-size:14px; background:var(--ink3);
-}
-.hero-avatar:first-child { margin-left:0; }
-.hero-proof-text { font-size:13px; color:var(--text3); }
-.hero-proof-text strong { color:var(--text2); }
+.hero-price-hint strong { color:var(--em); font-weight:700; }
 
 /* ── PROBLEM ── */
 .problem { background:var(--ink2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
@@ -181,7 +158,6 @@ section { padding:80px 0; }
   color:var(--white); line-height:1.2; margin-bottom:12px;
 }
 .section-desc { font-size:16px; color:var(--text2); line-height:1.7; margin-bottom:40px; max-width:600px; }
-
 .pain-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
 .pain-card {
   background:var(--ink3); border:1px solid var(--border);
@@ -191,6 +167,38 @@ section { padding:80px 0; }
 .pain-icon { font-size:28px; margin-bottom:14px; }
 .pain-title { font-size:15px; font-weight:700; color:var(--text); margin-bottom:6px; }
 .pain-desc { font-size:13px; color:var(--text3); line-height:1.6; }
+
+/* ── DEMO / CASE ── */
+.demo-section { position:relative; }
+.demo-card {
+  background: linear-gradient(135deg, var(--ink2), var(--ink3));
+  border:1px solid var(--border2);
+  border-radius:var(--r); padding:40px 32px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.demo-card::before {
+  content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:200px; height:200px; border-radius:50%;
+  background:var(--em); filter:blur(100px); opacity:0.06; pointer-events:none;
+}
+.demo-emoji { font-size:48px; margin-bottom:20px; display:block; }
+.demo-title {
+  font-family:'Instrument Serif',serif;
+  font-size:24px; font-weight:400; color:var(--white); margin-bottom:8px;
+}
+.demo-desc { font-size:14px; color:var(--text2); line-height:1.6; margin-bottom:24px; max-width:420px; margin-left:auto; margin-right:auto; }
+.demo-link {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:14px 32px; border-radius:60px;
+  background:var(--ink4); border:1px solid var(--border2);
+  color:var(--em); font-family:inherit; font-size:14px; font-weight:600;
+  cursor:pointer; text-decoration:none; transition:all 0.3s;
+}
+.demo-link:hover { border-color:var(--em); background:var(--em-glow); }
+.demo-badge {
+  display:inline-block; margin-top:16px;
+  font-size:11px; color:var(--text3); font-weight:400;
+}
 
 /* ── FEATURES ── */
 .features-grid { display:flex; flex-direction:column; gap:16px; }
@@ -218,6 +226,34 @@ section { padding:80px 0; }
   background:var(--em-glow); color:var(--em);
 }
 
+/* ── HOW IT WORKS ── */
+.steps { display:flex; flex-direction:column; gap:0; }
+.step {
+  display:flex; gap:24px; align-items:flex-start; padding:28px 0;
+  border-bottom:1px solid var(--border);
+}
+.step:last-child { border:none; }
+.step-num {
+  width:48px; height:48px; border-radius:14px; flex-shrink:0;
+  background:var(--em-glow); border:1px solid rgba(0,212,170,0.2);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Instrument Serif',serif; font-size:22px; color:var(--em);
+}
+.step-content { flex:1; }
+.step-title { font-size:17px; font-weight:700; color:var(--white); margin-bottom:6px; }
+.step-desc { font-size:14px; color:var(--text2); line-height:1.6; }
+
+/* ── USE CASES ── */
+.usecases-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.usecase-card {
+  background:var(--ink2); border:1px solid var(--border);
+  border-radius:var(--rs); padding:24px; transition:all 0.3s;
+}
+.usecase-card:hover { border-color:var(--border2); transform:translateY(-2px); }
+.usecase-icon { font-size:28px; margin-bottom:12px; }
+.usecase-title { font-size:15px; font-weight:700; color:var(--text); margin-bottom:4px; }
+.usecase-desc { font-size:13px; color:var(--text3); line-height:1.5; }
+
 /* ── PRICING ── */
 .pricing { background:var(--ink2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
 .pricing-cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
@@ -230,7 +266,7 @@ section { padding:80px 0; }
   box-shadow:0 0 60px var(--em-glow2);
 }
 .pricing-card.featured::before {
-  content:'MAIS POPULAR'; position:absolute; top:16px; right:-30px;
+  content:'MELHOR CUSTO'; position:absolute; top:16px; right:-28px;
   background:var(--em); color:var(--ink); font-size:10px; font-weight:800;
   padding:4px 40px; transform:rotate(45deg); letter-spacing:1px;
 }
@@ -255,23 +291,6 @@ section { padding:80px 0; }
 .btn-pricing-secondary { background:var(--ink4); color:var(--text); border:1px solid var(--border2); }
 .btn-pricing-secondary:hover { border-color:var(--em); color:var(--em); }
 
-/* ── HOW IT WORKS ── */
-.steps { display:flex; flex-direction:column; gap:0; }
-.step {
-  display:flex; gap:24px; align-items:flex-start; padding:28px 0;
-  border-bottom:1px solid var(--border);
-}
-.step:last-child { border:none; }
-.step-num {
-  width:48px; height:48px; border-radius:14px; flex-shrink:0;
-  background:var(--em-glow); border:1px solid rgba(0,212,170,0.2);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Instrument Serif',serif; font-size:22px; color:var(--em);
-}
-.step-content { flex:1; }
-.step-title { font-size:17px; font-weight:700; color:var(--white); margin-bottom:6px; }
-.step-desc { font-size:14px; color:var(--text2); line-height:1.6; }
-
 /* ── FAQ ── */
 .faq-list { display:flex; flex-direction:column; gap:0; }
 .faq-item { border-bottom:1px solid var(--border); }
@@ -290,7 +309,7 @@ section { padding:80px 0; }
 }
 .faq-item.open .faq-a { max-height:200px; padding-bottom:20px; }
 
-/* ── CTA FINAL ── */
+/* ── FINAL CTA ── */
 .final-cta {
   text-align:center; padding:80px 24px;
   position:relative;
@@ -320,12 +339,12 @@ section { padding:80px 0; }
 
 /* ── RESPONSIVE ── */
 @media(max-width:600px) {
-  .pain-grid { grid-template-columns:1fr; }
-  .pricing-cards { grid-template-columns:1fr; }
+  .pain-grid, .usecases-grid, .pricing-cards { grid-template-columns:1fr; }
   .feature-card { flex-direction:column; gap:14px; }
   section { padding:60px 0; }
   .hero { padding:80px 24px 40px; }
   .step { gap:16px; }
+  .demo-card { padding:32px 24px; }
 }
 </style>
 </head>
@@ -337,11 +356,11 @@ section { padding:80px 0; }
     <div class="logo-mark">VVI</div>
     <div class="logo-text">VVI <em>Soluções</em></div>
   </a>
-  <a class="header-cta" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Vi%20o%20site%20da%20VVI%20e%20quero%20saber%20mais%20sobre%20as%20solu%C3%A7%C3%B5es%20digitais.">Falar conosco</a>
+  <a class="header-cta" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Vi%20o%20site%20da%20VVI%20e%20quero%20um%20quiz%20de%20encomendas%20para%20o%20meu%20neg%C3%B3cio.">Quero o meu</a>
 </header>
 
 <!-- WhatsApp Float -->
-<a class="wa-float" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Vi%20o%20site%20da%20VVI%20e%20quero%20saber%20mais." target="_blank">
+<a class="wa-float" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Vi%20o%20site%20da%20VVI%20e%20quero%20saber%20mais%20sobre%20o%20quiz%20de%20encomendas." target="_blank">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.627.616l4.584-1.296A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.319 0-4.476-.68-6.29-1.846l-.188-.12-3.016.852.684-2.927-.142-.2A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
 </a>
 
@@ -349,61 +368,64 @@ section { padding:80px 0; }
 <section class="hero">
   <div class="hero-glow hero-glow-1"></div>
   <div class="hero-glow hero-glow-2"></div>
-
-  <div class="hero-badge">Vagas limitadas por mês</div>
-
-  <h1>Transforme seu Instagram numa <em>máquina de captar pacientes</em></h1>
-
-  <p>Ferramentas digitais sob medida para nutricionistas, personal trainers, psicólogos e profissionais de saúde que querem lotar a agenda usando só o celular.</p>
-
+  <div class="hero-badge">Novo produto VVI</div>
+  <h1>Seu cliente monta o pedido sozinho e <em>envia direto pro seu WhatsApp</em></h1>
+  <p>Um quiz interativo e personalizado com a cara do seu negócio. O cliente escolhe produto, tamanho, quantidade — e você recebe tudo organizado no WhatsApp. Sem formulários chatos, sem planilhas.</p>
   <div class="hero-ctas">
-    <a class="btn-primary" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20personalizada%20da%20VVI." target="_blank">
+    <a class="btn-primary" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Quero%20um%20quiz%20de%20encomendas%20para%20o%20meu%20neg%C3%B3cio!" target="_blank">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.627.616l4.584-1.296A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.319 0-4.476-.68-6.29-1.846l-.188-.12-3.016.852.684-2.927-.142-.2A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
-      Quero uma demo gratuita
+      Quero o meu quiz
     </a>
-    <a class="btn-secondary" href="#como-funciona">Como funciona</a>
+    <a class="btn-secondary" href="#demo">Ver exemplo real</a>
   </div>
-
-  <div class="hero-social-proof">
-    <div class="hero-avatars">
-      <div class="hero-avatar">👩‍⚕️</div>
-      <div class="hero-avatar">💪</div>
-      <div class="hero-avatar">👨‍⚕️</div>
-      <div class="hero-avatar">🧑‍⚕️</div>
-      <div class="hero-avatar">👩‍💼</div>
-    </div>
-    <span class="hero-proof-text"><strong>Profissionais de saúde e fitness</strong> já usam nossas ferramentas</span>
-  </div>
+  <p class="hero-price-hint">A partir de <strong>R$ 79,90</strong> de implantação + <strong>R$ 29,90</strong>/mês</p>
 </section>
 
 <!-- ══════ PROBLEM ══════ -->
 <section class="problem">
   <div class="container">
     <div class="section-label">O problema</div>
-    <div class="section-title">Você perde pacientes todos os dias e nem sabe</div>
-    <p class="section-desc">Seu perfil no Instagram atrai seguidores, mas sem as ferramentas certas, eles nunca viram pacientes.</p>
-
+    <div class="section-title">Você ainda recebe pedidos assim?</div>
+    <p class="section-desc">Quem vende por encomenda sabe a dor: mensagens confusas, pedidos incompletos e horas perdidas organizando tudo na mão.</p>
     <div class="pain-grid">
       <div class="pain-card">
-        <div class="pain-icon">🔗</div>
-        <div class="pain-title">Link da bio desperdiçado</div>
-        <div class="pain-desc">Seu Linktree genérico não converte. Ninguém clica, ninguém agenda.</div>
+        <div class="pain-icon">💬</div>
+        <div class="pain-title">Mensagens bagunçadas</div>
+        <div class="pain-desc">"Quero 3 daquela... a média... não, a grande." Vai e volta infinito no WhatsApp até entender o pedido.</div>
       </div>
       <div class="pain-card">
-        <div class="pain-icon">📋</div>
-        <div class="pain-title">Cadastro manual de pacientes</div>
-        <div class="pain-desc">Fichas de papel, planilhas bagunçadas. Dados perdidos entre uma consulta e outra.</div>
+        <div class="pain-icon">📝</div>
+        <div class="pain-title">Pedidos incompletos</div>
+        <div class="pain-desc">O cliente esquece de informar tamanho, sabor, quantidade, data de entrega. Você precisa perguntar tudo de novo.</div>
       </div>
       <div class="pain-card">
         <div class="pain-icon">📊</div>
-        <div class="pain-title">Sem controle de evolução</div>
-        <div class="pain-desc">Peso, medidas, planos alimentares... tudo espalhado em anotações soltas.</div>
+        <div class="pain-title">Controle na cabeça</div>
+        <div class="pain-desc">Pedidos anotados em papel, caderno, bloco de notas do celular. Fácil perder, confundir ou esquecer.</div>
       </div>
       <div class="pain-card">
         <div class="pain-icon">💸</div>
-        <div class="pain-title">Softwares caros demais</div>
-        <div class="pain-desc">R$60-200/mês em plataformas complexas feitas para clínicas grandes, não para você.</div>
+        <div class="pain-title">Sem cara profissional</div>
+        <div class="pain-desc">Seu produto é lindo, mas o processo de compra é amador. O cliente não sente a experiência que a marca merece.</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ DEMO / CASE ESSENZA ══════ -->
+<section id="demo" class="demo-section">
+  <div class="container">
+    <div class="section-label">Veja funcionando</div>
+    <div class="section-title">Esse quiz já está rodando de verdade</div>
+    <p class="section-desc">Criamos para a Essenza — marca de velas aromáticas artesanais. O cliente escolhe fragrância, tamanho, quantidade e envia o pedido pronto pelo WhatsApp.</p>
+    <div class="demo-card">
+      <span class="demo-emoji">🕯️</span>
+      <div class="demo-title">Quiz de Encomendas — Essenza</div>
+      <div class="demo-desc">O cliente navega passo a passo: escolhe a fragrância, o tamanho com preço, ajusta a quantidade, informa a ocasião e os dados. No final, tudo chega organizado no WhatsApp da marca.</div>
+      <a class="demo-link" href="#" target="_blank">
+        <span>✨</span> Ver o quiz da Essenza ao vivo
+      </a>
+      <div class="demo-badge">Case real · Entregue em 24h</div>
     </div>
   </div>
 </section>
@@ -411,85 +433,124 @@ section { padding:80px 0; }
 <!-- ══════ FEATURES ══════ -->
 <section id="solucoes">
   <div class="container">
-    <div class="section-label">A solução</div>
-    <div class="section-title">Tudo que você precisa. Nada que você não precisa.</div>
-    <p class="section-desc">Um pacote completo e personalizado com a sua cara, pronto para usar em 48 horas.</p>
-
+    <div class="section-label">O que você recebe</div>
+    <div class="section-title">Um quiz completo, com a sua cara</div>
+    <p class="section-desc">Personalizado com seus produtos, preços, cores e logo. Pronto para colocar na bio do Instagram.</p>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon-wrap fi-green">🧠</div>
+        <div class="feature-icon-wrap fi-green">🛍️</div>
         <div class="feature-content">
-          <div class="feature-title">Quiz de captação inteligente</div>
-          <div class="feature-desc">Substitui seu link da bio por uma ferramenta interativa que engaja, qualifica e captura o WhatsApp do visitante automaticamente. O paciente chega até você já interessado.</div>
-          <span class="feature-tag">Exclusivo VVI</span>
+          <div class="feature-title">Catálogo interativo passo a passo</div>
+          <div class="feature-desc">O cliente navega pelos seus produtos como um quiz: escolhe tipo, tamanho, sabor, cor — o que fizer sentido pro seu negócio. Cada passo é uma tela bonita e simples de usar.</div>
+          <span class="feature-tag">Experiência premium</span>
         </div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon-wrap fi-purple">📋</div>
+        <div class="feature-icon-wrap fi-purple">💰</div>
         <div class="feature-content">
-          <div class="feature-title">Formulário de cadastro digital</div>
-          <div class="feature-desc">O paciente ou aluno preenche peso, altura, objetivo e histórico antes da consulta. Você já chega preparado(a) e economiza 15 minutos por atendimento.</div>
+          <div class="feature-title">Preços e subtotal automático</div>
+          <div class="feature-desc">O cliente vê o preço de cada opção e o subtotal se atualiza conforme escolhe tamanho e quantidade. Sem surpresas, sem dúvidas.</div>
         </div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon-wrap fi-amber">📊</div>
+        <div class="feature-icon-wrap fi-amber">📲</div>
         <div class="feature-content">
-          <div class="feature-title">Painel de gestão com evolução</div>
-          <div class="feature-desc">Dashboard profissional com gráficos de evolução, registro de medições a cada consulta, histórico completo e status de cada paciente.</div>
+          <div class="feature-title">Pedido direto no seu WhatsApp</div>
+          <div class="feature-desc">No final do quiz, o pedido completo — produto, tamanho, quantidade, valor, dados do cliente — chega formatado e organizado no seu WhatsApp. Só confirmar e entregar.</div>
         </div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon-wrap fi-coral">💰</div>
+        <div class="feature-icon-wrap fi-coral">🎨</div>
         <div class="feature-content">
-          <div class="feature-title">Controle financeiro</div>
-          <div class="feature-desc">Registre pagamentos, acompanhe faturamento mensal, identifique inadimplências. Tudo num painel visual simples e objetivo.</div>
+          <div class="feature-title">Sua identidade visual</div>
+          <div class="feature-desc">Logo, cores, fontes, tom de voz — tudo personalizado. Seu cliente sente que está no seu site, não num formulário genérico.</div>
         </div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon-wrap fi-blue">🍽️</div>
+        <div class="feature-icon-wrap fi-blue">📱</div>
         <div class="feature-content">
-          <div class="feature-title">Criador de planos personalizados</div>
-          <div class="feature-desc">Monte planos alimentares ou de treino com detalhamento completo. Salve, imprima e entregue ao paciente ou aluno com visual profissional.</div>
+          <div class="feature-title">Link da bio pronto</div>
+          <div class="feature-desc">Hospedamos num subdomínio exclusivo (seunegocio.vvisolucoes.com.br). Basta trocar o link da bio e começar a receber pedidos organizados.</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ══════ USE CASES ══════ -->
+<section class="problem">
+  <div class="container">
+    <div class="section-label">Para quem é</div>
+    <div class="section-title">Funciona para qualquer negócio que vende por encomenda</div>
+    <p class="section-desc">Adaptamos o quiz para o seu nicho. Veja alguns exemplos:</p>
+    <div class="usecases-grid">
+      <div class="usecase-card">
+        <div class="usecase-icon">🕯️</div>
+        <div class="usecase-title">Velas e aromas</div>
+        <div class="usecase-desc">Fragrância → Tamanho → Quantidade → Ocasião → Pedido no WhatsApp.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🎂</div>
+        <div class="usecase-title">Confeitaria e bolos</div>
+        <div class="usecase-desc">Sabor → Tamanho → Cobertura → Data de entrega → Pedido pronto.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">💐</div>
+        <div class="usecase-title">Flores e cestas</div>
+        <div class="usecase-desc">Tipo de arranjo → Tamanho → Mensagem → Endereço → Pedido enviado.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🧁</div>
+        <div class="usecase-title">Doces e brigadeiros</div>
+        <div class="usecase-desc">Sabores → Quantidade → Embalagem → Data → Pedido completo.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">👕</div>
+        <div class="usecase-title">Camisetas e moda</div>
+        <div class="usecase-desc">Modelo → Cor → Tamanho → Personalização → Pedido enviado.</div>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon">🧴</div>
+        <div class="usecase-title">Cosméticos artesanais</div>
+        <div class="usecase-desc">Produto → Fragrância → Tamanho → Quantidade → Pedido pronto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════ HOW IT WORKS ══════ -->
-<section id="como-funciona" class="problem">
+<section id="como-funciona">
   <div class="container">
     <div class="section-label">Como funciona</div>
-    <div class="section-title">Do zero ao ar em 48 horas</div>
-    <p class="section-desc">Sem complicação, sem enrolação. Funciona assim:</p>
-
+    <div class="section-title">Do zero ao quiz no ar em 48 horas</div>
+    <p class="section-desc">Sem complicação. Você nos passa as informações e nós criamos tudo.</p>
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
         <div class="step-content">
-          <div class="step-title">Conversa pelo WhatsApp</div>
-          <div class="step-desc">Você nos conta sua especialidade, envia seu logo, escolhe cores e define o número do WhatsApp para receber os leads. 15 minutos.</div>
+          <div class="step-title">Nos conta sobre o seu negócio</div>
+          <div class="step-desc">Pelo WhatsApp, você envia: seus produtos e variações (tamanhos, sabores, cores), preços, seu logo e as cores da marca. 15 minutos.</div>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-content">
-          <div class="step-title">Personalizamos tudo</div>
-          <div class="step-desc">Montamos o quiz, o formulário e o painel com a sua identidade visual. Hospedamos num subdomínio exclusivo com seu nome.</div>
+          <div class="step-title">Montamos o quiz personalizado</div>
+          <div class="step-desc">Criamos todas as telas do quiz com seus produtos, preços e identidade visual. Hospedamos num subdomínio exclusivo com o nome do seu negócio.</div>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div class="step-content">
-          <div class="step-title">Você coloca na bio e começa a captar</div>
-          <div class="step-desc">Troca o link da bio pelo seu novo quiz. Cada pessoa que responde vira um lead no seu WhatsApp. Simples assim.</div>
+          <div class="step-title">Você aprova e coloca na bio</div>
+          <div class="step-desc">Enviamos o link para você testar. Aprovado? Troca o link da bio e pronto — seus clientes já podem começar a montar pedidos.</div>
         </div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
         <div class="step-content">
-          <div class="step-title">Gerencie tudo pelo painel</div>
-          <div class="step-desc">Acompanhe pacientes, registre medições, controle finanças e crie planos alimentares. Tudo num lugar só, acessível do celular ou computador.</div>
+          <div class="step-title">Pedidos chegam organizados</div>
+          <div class="step-desc">Cada pedido chega no seu WhatsApp com todos os detalhes formatados: produto, opções, quantidade, valor total e dados do cliente. Só confirmar.</div>
         </div>
       </div>
     </div>
@@ -497,39 +558,38 @@ section { padding:80px 0; }
 </section>
 
 <!-- ══════ PRICING ══════ -->
-<section id="precos">
+<section id="precos" class="pricing">
   <div class="container">
     <div class="section-label">Investimento</div>
-    <div class="section-title">Cabe no bolso. Paga pelo resultado.</div>
+    <div class="section-title">Mais barato que uma hora de design</div>
     <p class="section-desc">Sem fidelidade, sem surpresas. Cancele quando quiser.</p>
-
     <div class="pricing-cards">
       <div class="pricing-card">
         <div class="pricing-label">Implantação</div>
-        <div class="pricing-price">R$ 997</div>
+        <div class="pricing-price">R$ 79,90</div>
         <div class="pricing-period">pagamento único</div>
         <ul class="pricing-features">
-          <li>Quiz de captação personalizado</li>
-          <li>Formulário de cadastro de pacientes</li>
-          <li>Dashboard completo de gestão</li>
-          <li>Financeiro + plano alimentar</li>
+          <li>Quiz de encomendas completo</li>
+          <li>Personalizado com sua marca</li>
+          <li>Seus produtos e preços</li>
+          <li>Integração com WhatsApp</li>
           <li>Hospedagem com subdomínio próprio</li>
           <li>Entrega em até 48 horas</li>
         </ul>
-        <a class="btn-pricing btn-pricing-secondary" href="https://wa.me/5511971596568?text=Quero%20contratar%20o%20pacote%20VVI!" target="_blank">Quero contratar</a>
+        <a class="btn-pricing btn-pricing-secondary" href="https://wa.me/5511971596568?text=Quero%20contratar%20o%20quiz%20de%20encomendas%20da%20VVI!" target="_blank">Quero contratar</a>
       </div>
       <div class="pricing-card featured">
         <div class="pricing-label">Mensalidade</div>
-        <div class="pricing-price">R$ 99,90</div>
+        <div class="pricing-price">R$ 29,90</div>
         <div class="pricing-period">por mês · sem fidelidade</div>
         <ul class="pricing-features">
           <li>Hospedagem ativa e domínio</li>
-          <li>Suporte prioritário via WhatsApp</li>
-          <li>Atualizações e novas funcionalidades</li>
-          <li>Backup dos dados</li>
-          <li>Semestral: R$79,90/mês</li>
+          <li>Suporte via WhatsApp</li>
+          <li>Alterações de produtos e preços</li>
+          <li>Atualizações e melhorias</li>
+          <li>Cancele quando quiser</li>
         </ul>
-        <a class="btn-pricing btn-pricing-primary" href="https://wa.me/5511971596568?text=Quero%20contratar%20o%20pacote%20VVI!" target="_blank">Começar agora</a>
+        <a class="btn-pricing btn-pricing-primary" href="https://wa.me/5511971596568?text=Quero%20contratar%20o%20quiz%20de%20encomendas%20da%20VVI!" target="_blank">Começar agora</a>
       </div>
     </div>
   </div>
@@ -541,31 +601,34 @@ section { padding:80px 0; }
     <div class="section-label">Dúvidas frequentes</div>
     <div class="section-title">Perguntas que todo mundo faz</div>
     <p class="section-desc" style="margin-bottom:32px;">Se a sua não estiver aqui, é só chamar no WhatsApp.</p>
-
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Preciso ter site para usar? <span class="faq-arrow">+</span></button>
-        <div class="faq-a">Não! Criamos tudo pra você. Seu quiz e painel ficam hospedados num subdomínio exclusivo (tipo seunome.vvisolucoes.com.br). Basta trocar o link da bio do Instagram e pronto.</div>
+        <div class="faq-a">Não! Criamos e hospedamos tudo. Seu quiz fica num link exclusivo (tipo seunegocio.vvisolucoes.com.br). Basta colocar na bio do Instagram e pronto.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Em quanto tempo fica pronto? <span class="faq-arrow">+</span></button>
-        <div class="faq-a">Em até 48 horas após você enviar as informações (logo, cores, WhatsApp). Na maioria dos casos, entregamos no mesmo dia.</div>
+        <div class="faq-a">Em até 48 horas após você enviar as informações (produtos, preços, logo, cores). Na maioria dos casos, entregamos no mesmo dia.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Posso alterar produtos e preços depois? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Sim! A mensalidade inclui alterações de produtos, preços e opções. É só pedir pelo WhatsApp que atualizamos para você.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">E se eu cancelar? <span class="faq-arrow">+</span></button>
-        <div class="faq-a">Sem multa, sem burocracia. O site sai do ar, mas guardamos seus dados por 90 dias caso queira voltar. Reativação dentro desse prazo é gratuita.</div>
+        <div class="faq-a">Sem multa, sem burocracia. O quiz sai do ar, mas guardamos tudo por 90 dias caso queira voltar. Reativação dentro desse prazo é gratuita.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Funciona para personal trainers, psicólogos...? <span class="faq-arrow">+</span></button>
-        <div class="faq-a">Sim! Adaptamos o quiz e o painel para qualquer profissional de saúde e fitness. Nutricionistas, personal trainers, psicólogos, fisioterapeutas — temos templates para cada nicho.</div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Funciona para qualquer tipo de produto? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Sim! Velas, bolos, doces, flores, roupas, cosméticos, artesanato... qualquer negócio que trabalhe com encomendas. Adaptamos as etapas para o seu nicho.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Preciso saber mexer em tecnologia? <span class="faq-arrow">+</span></button>
-        <div class="faq-a">Zero. Nós montamos, hospedamos e configuramos tudo. Você só precisa usar o painel — que é tão simples quanto usar o Instagram.</div>
+        <div class="faq-a">Zero. Nós montamos, hospedamos e configuramos tudo. Você só precisa colocar o link na bio e responder os pedidos que chegam no WhatsApp.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Posso ver uma demo antes de contratar? <span class="faq-arrow">+</span></button>
-        <div class="faq-a">Claro! Criamos uma demo gratuita personalizada com seu nome e cores. Basta clicar no botão "Quero uma demo gratuita" e mandamos pelo WhatsApp em minutos.</div>
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Posso ver o quiz da Essenza antes de contratar? <span class="faq-arrow">+</span></button>
+        <div class="faq-a">Claro! Temos o quiz da Essenza funcionando como exemplo. Basta clicar em "Ver exemplo real" ali em cima ou pedir pelo WhatsApp que enviamos o link.</div>
       </div>
     </div>
   </div>
@@ -575,11 +638,11 @@ section { padding:80px 0; }
 <section class="final-cta">
   <div class="final-cta-glow"></div>
   <div class="container">
-    <h2>Pronto para transformar seguidores em pacientes?</h2>
-    <p>Chama no WhatsApp e receba uma demonstração gratuita com o seu nome, suas cores e sua especialidade. Sem compromisso.</p>
-    <a class="btn-primary" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20gratuita%20da%20VVI%20Solu%C3%A7%C3%B5es." target="_blank" style="font-size:16px;padding:18px 44px;">
+    <h2>Pronto para receber pedidos organizados?</h2>
+    <p>Chama no WhatsApp, conta sobre o seu negócio e em até 48h seu quiz de encomendas está no ar. Implantação por apenas R$79,90.</p>
+    <a class="btn-primary" href="https://wa.me/5511971596568?text=Ol%C3%A1!%20Quero%20um%20quiz%20de%20encomendas%20personalizado%20para%20o%20meu%20neg%C3%B3cio!" target="_blank" style="font-size:16px;padding:18px 44px;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.627.616l4.584-1.296A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.319 0-4.476-.68-6.29-1.846l-.188-.12-3.016.852.684-2.927-.142-.2A9.95 9.95 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
-      Quero minha demo gratuita
+      Quero meu quiz de encomendas
     </a>
   </div>
 </section>
